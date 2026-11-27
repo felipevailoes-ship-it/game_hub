@@ -23,17 +23,28 @@ class GameService extends GetConnect {
   // GET /game?id=ID
   Future<GameDetailModel> fetchGameDetail(int id) async {
     final response = await get('$_baseUrl/game', query: {'id': id.toString()}, contentType: 'text/plain');
-    final body = _check(response);
+    final body = _check(
+      response,
+      serverErrorMessage:
+      'Este jogo não está disponível para consulta no nosso catálogo no momento, '
+          'por instabilidade do nosso fornecedor de dados (FreeToGame). '
+          'Pedimos desculpas! Tente novamente mais tarde ou explore outros jogos.',
+    );
     if (body is! Map || body['id'] == null) throw Exception('Jogo não encontrado.');
     return GameDetailModel.fromJson(Map<String, dynamic>.from(body));
   }
 
-  dynamic _check(Response response) {
+  dynamic _check(Response response, {String? serverErrorMessage}) {
     if (response.status.connectionError) {
-      throw Exception('Falha de conexão: ${response.statusText}');
+      throw Exception('Não foi possível conectar. Verifique sua internet e tente novamente.');
     }
     if (response.hasError) {
-      throw Exception('Erro ${response.statusCode} ao consultar a API.');
+      final code = response.statusCode ?? 0;
+      if (code >= 500 || code == 404) {
+        throw Exception(serverErrorMessage ??
+            'O serviço FreeToGame está indisponível no momento. Tente novamente mais tarde.');
+      }
+      throw Exception('Não foi possível carregar os dados (erro $code).');
     }
     return response.body;
   }

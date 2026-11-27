@@ -75,7 +75,7 @@ class GameController extends GetxController {
       gameDetail.value = await _service.fetchGameDetail(id);
     } catch (e) {
       detailError.value = _clean(e);
-      Get.snackbar('Erro', detailError.value);
+      Get.snackbar('Ops!', 'Não foi possível carregar este jogo.');
     } finally {
       isLoadingDetail.value = false;
     }

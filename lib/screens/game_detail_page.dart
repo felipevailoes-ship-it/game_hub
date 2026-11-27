@@ -125,8 +125,14 @@ class _GameDetailPageState extends State<GameDetailPage> {
       body: Obx(() {
         if (c.detailError.value.isNotEmpty) {
           return ErrorView(
+            icon: Icons.sentiment_dissatisfied,
+            title: 'Jogo indisponível no momento',
             message: c.detailError.value,
             onRetry: () => c.fetchGameDetail(widget.gameId),
+            secondary: TextButton(
+              onPressed: () => Get.back(),
+              child: const Text('Voltar à lista'),
+            ),
           );
         }
         final d = c.gameDetail.value;
