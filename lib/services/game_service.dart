@@ -14,7 +14,7 @@ class GameService extends GetConnect {
     if (category != null && category != 'all') query['category'] = category;
     if (sortBy != null) query['sort-by'] = sortBy;
 
-    final response = await get('$_baseUrl/games', query: query.isEmpty ? null : query);
+    final response = await get('$_baseUrl/games', query: query.isEmpty ? null : query, contentType: 'text/plain');
     final body = _check(response);
     if (body is! List) throw Exception('Resposta inválida da API.');
     return body.map((e) => GameModel.fromJson(Map<String, dynamic>.from(e as Map))).toList();
@@ -22,7 +22,7 @@ class GameService extends GetConnect {
 
   // GET /game?id=ID
   Future<GameDetailModel> fetchGameDetail(int id) async {
-    final response = await get('$_baseUrl/game', query: {'id': id.toString()});
+    final response = await get('$_baseUrl/game', query: {'id': id.toString()}, contentType: 'text/plain');
     final body = _check(response);
     if (body is! Map || body['id'] == null) throw Exception('Jogo não encontrado.');
     return GameDetailModel.fromJson(Map<String, dynamic>.from(body));
@@ -30,7 +30,7 @@ class GameService extends GetConnect {
 
   dynamic _check(Response response) {
     if (response.status.connectionError) {
-      throw Exception('Sem conexão com a internet ou servidor indisponível.');
+      throw Exception('Falha de conexão: ${response.statusText}');
     }
     if (response.hasError) {
       throw Exception('Erro ${response.statusCode} ao consultar a API.');

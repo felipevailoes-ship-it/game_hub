@@ -1,17 +1,15 @@
-# game_hub
+# Game Souls
 
-A new Flutter project.
+Aluno: Felipe Fussieger | Turma: Análise e Desenvolvimento de Sistemas - 5 período
 
-## Getting Started
+Catálogo de jogos gratuitos feito com Flutter + GetX, consumindo a API FreeToGame.
 
-This project is a starting point for a Flutter application.
+## Como executar
+    flutter pub get
+    flutter run -d chrome
 
-A few resources to get you started if this is your first Flutter project:
+## API
+Dados fornecidos por [FreeToGame.com](https://www.freetogame.com) (documentação: https://www.freetogame.com/api-doc).
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Aplicação publicada
+https://felipevailoes-ship-it.github.io/game_hub/
